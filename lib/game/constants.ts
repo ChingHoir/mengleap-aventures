@@ -1,6 +1,20 @@
 export const TILE = 32;
-export const VIEW_W = 960;
+/**
+ * Logical view size. The height is fixed; the width grows with the screen's
+ * aspect ratio (see setViewWidth) so wide phones fill edge to edge instead of
+ * showing black bars. It is a live binding: always read it at use time.
+ */
+export let VIEW_W = 960;
 export const VIEW_H = 544;
+export const MIN_VIEW_W = 960;
+export const MAX_VIEW_W = 1320;
+
+/** Fit the logical view width to a screen aspect ratio (width / height). */
+export function setViewWidth(aspect: number): number {
+  const w = Math.round(VIEW_H * (Number.isFinite(aspect) ? aspect : 0));
+  VIEW_W = Math.max(MIN_VIEW_W, Math.min(MAX_VIEW_W, w));
+  return VIEW_W;
+}
 export const GRAVITY = 2200;
 export const MAX_FALL = 950;
 /** Fixed physics step (seconds). */

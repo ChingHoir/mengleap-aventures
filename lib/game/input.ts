@@ -26,6 +26,7 @@ const KEYMAP: Record<string, Action> = {
 export class Input {
   private keys = new Set<Action>();
   private virt = new Set<Action>();
+  private stick = new Set<Action>();
   private pressedSet = new Set<Action>();
   private releasedSet = new Set<Action>();
 
@@ -50,6 +51,7 @@ export class Input {
   private onBlur = () => {
     this.keys.clear();
     this.virt.clear();
+    this.stick.clear();
   };
 
   attach(): void {
@@ -64,6 +66,19 @@ export class Input {
     window.removeEventListener("blur", this.onBlur);
     this.keys.clear();
     this.virt.clear();
+    this.stick.clear();
+  }
+
+  /**
+   * Virtual joystick directions. These are held states only (no pressed or
+   * released edges), so pushing the stick up climbs ladders and aims throws
+   * but never triggers a jump the way the keyboard Up key does.
+   */
+  setStick(dirs: Partial<Record<"left" | "right" | "up" | "down", boolean>>): void {
+    for (const a of ["left", "right", "up", "down"] as const) {
+      if (dirs[a]) this.stick.add(a);
+      else this.stick.delete(a);
+    }
   }
 
   setVirtual(a: Action, on: boolean): void {
@@ -78,7 +93,7 @@ export class Input {
   }
 
   isDown(a: Action): boolean {
-    return this.keys.has(a) || this.virt.has(a);
+    return this.keys.has(a) || this.virt.has(a) || this.stick.has(a);
   }
 
   pressed(a: Action): boolean {

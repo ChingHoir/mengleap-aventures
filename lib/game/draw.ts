@@ -1362,6 +1362,28 @@ function drawCrumbleTile(ctx: Ctx, x: number, y: number, shaking: boolean, t: nu
   ctx.stroke();
 }
 
+/**
+ * Levels narrower than a wide screen are centred; the space beside them is
+ * solid (Level.get treats it so), so paint it as solid ground walls.
+ */
+export function drawLevelSides(ctx: Ctx, level: Level, theme: ThemeId, camX: number, camY: number): void {
+  const p = PAL[theme];
+  const top = camY - 2;
+  const h = VIEW_H + 4;
+  const right = level.pxW;
+  const paint = (x: number, w: number, edgeX: number) => {
+    if (w <= 0) return;
+    ctx.fillStyle = p.ground;
+    ctx.fillRect(x, top, w, h);
+    ctx.fillStyle = "rgba(20,16,40,0.28)";
+    ctx.fillRect(x, top, w, h);
+    ctx.fillStyle = p.groundEdge;
+    ctx.fillRect(edgeX, top, 6, h);
+  };
+  if (camX < 0) paint(camX - 2, -camX + 2, -6);
+  if (camX + VIEW_W > right) paint(right, camX + VIEW_W - right + 2, right);
+}
+
 export function drawTiles(ctx: Ctx, level: Level, theme: ThemeId, camX: number, camY: number, t: number): void {
   const p = PAL[theme];
   const x0 = Math.max(0, Math.floor(camX / TILE) - 1);
@@ -1531,7 +1553,7 @@ export function drawBackground(ctx: Ctx, theme: ThemeId, camX: number, camY: num
     // tall windows with bars, parallax
     const px = camX * 0.3;
     const py = camY * 0.3;
-    for (let i = -1; i < 4; i++) {
+    for (let i = -1; i < Math.ceil(W / 360) + 1; i++) {
       const wx = i * 360 - wrap(px, 360) + 60;
       for (let j = -1; j < 3; j++) {
         const wy = j * 420 - wrap(py, 420) + 40;
@@ -1566,9 +1588,10 @@ export function drawBackground(ctx: Ctx, theme: ThemeId, camX: number, camY: num
     ctx.fillRect(0, 0, W, H);
     const px = camX * 0.15;
     ctx.fillStyle = "rgba(255,255,255,0.5)";
-    for (let i = 0; i < 18; i++) {
+    const cols = Math.ceil((W + 120) / 60);
+    for (let i = 0; i < cols; i++) {
       for (let j = 0; j < 10; j++) {
-        circle(ctx, wrap(i * 60 + (j % 2) * 30 - px, 1080) - 60, j * 60 + 20, 5, "rgba(255,255,255,0.55)");
+        circle(ctx, wrap(i * 60 + (j % 2) * 30 - px, cols * 60) - 60, j * 60 + 20, 5, "rgba(255,255,255,0.55)");
       }
     }
     // kid drawings on the wall (dino + house)

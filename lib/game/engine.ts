@@ -36,6 +36,7 @@ import {
   drawRobot,
   drawSpring,
   drawStar,
+  drawLevelSides,
   drawTiles,
   rr,
   FAMILY_HEIGHT,
@@ -1443,8 +1444,11 @@ export class Game {
     const look = this.ride ? 260 : p.facing * 50;
     let tx = p.x + p.w / 2 - VIEW_W / 2 + look;
     let ty = p.y + p.h / 2 - VIEW_H / 2 - 30;
-    tx = clamp(tx, 0, Math.max(0, this.level.pxW - VIEW_W));
-    ty = clamp(ty, 0, Math.max(0, this.level.pxH - VIEW_H));
+    // A level narrower/shorter than the view is centred in it.
+    const maxX = this.level.pxW - VIEW_W;
+    const maxY = this.level.pxH - VIEW_H;
+    tx = maxX < 0 ? maxX / 2 : clamp(tx, 0, maxX);
+    ty = maxY < 0 ? maxY / 2 : clamp(ty, 0, maxY);
     if (snap) {
       this.cam.x = tx;
       this.cam.y = ty;
@@ -1484,6 +1488,7 @@ export class Game {
     ctx.translate(-Math.round(this.cam.x + sx), -Math.round(this.cam.y + sy));
 
     drawTiles(ctx, this.level, theme, this.cam.x, this.cam.y, this.t);
+    drawLevelSides(ctx, this.level, theme, this.cam.x, this.cam.y);
     if (this.goal) drawFlag(ctx, this.goal.x + this.goal.w / 2, this.goal.y + this.goal.h, this.t);
     for (const pl of this.plats) drawPlatform(ctx, theme, pl.x, pl.y, pl.w);
     for (const s of this.springs) drawSpring(ctx, s.x, s.y, s.squash);
