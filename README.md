@@ -38,8 +38,8 @@ and send the grumpy Storm King away for good.
 You need [Node.js](https://nodejs.org) 20.9 or newer.
 
 ```bash
-git clone https://github.com/ChingHoir/meleap-aventure.git
-cd meleap-aventure
+git clone https://github.com/ChingHoir/mengleap-aventures.git
+cd mengleap-aventures
 npm install
 npm run dev
 ```
