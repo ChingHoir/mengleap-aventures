@@ -13,7 +13,22 @@ and send the grumpy Storm King away for good.
 [![Canvas](https://img.shields.io/badge/Engine-HTML5%20Canvas-E34F26?logo=html5&logoColor=white)](#-under-the-hood)
 [![No assets](https://img.shields.io/badge/Art%20%26%20Music-100%25%20code-ff69b4)](#-under-the-hood)
 
-[Quick start](#-quick-start) · [How to play](#-how-to-play) · [Heroes](#-heroes) · [Levels](#-the-campaign) · [Make it yours](#-make-it-yours) · [Development](#-development)
+<p>
+  <img src="public/faces/climber.png" width="64" alt="Tiny Climber">
+  <img src="public/faces/rider.png" width="64" alt="Road Rider">
+  <img src="public/faces/builder.png" width="64" alt="Brick Builder">
+  <img src="public/faces/dad.png" width="64" alt="Super Dad">
+  <img src="public/faces/brother.png" width="64" alt="Big Brother">
+  <img src="public/faces/mom.png" width="64" alt="Super Mommy">
+  <img src="public/faces/super.png" width="64" alt="Super Kid">
+  <img src="public/faces/smile.png" width="64" alt="Big Smile">
+  <img src="public/faces/retro.png" width="64" alt="Street Star">
+  <img src="public/faces/heart.png" width="64" alt="Heart Hero">
+</p>
+
+**10** levels · **10** heroes · **30** hidden stars · **1** very grumpy Storm King
+
+[Quick start](#-quick-start) · [How to play](#-how-to-play) · [Heroes](#-heroes) · [Levels](#-the-campaign) · [Make it yours](#-make-it-yours) · [Development](#-development) · [Team](#-team)
 
 </div>
 
@@ -69,6 +84,19 @@ Progress is saved in your browser, so you can close the tab and continue later.
 | Drop through a platform | `↓` + `Space` | — |
 | Pause | `Esc` or `P` | ⏸ |
 
+### 🔁 Game flow
+
+```mermaid
+flowchart LR
+    T([🏠 Title]) --> H[🦸 Pick a hero]
+    H --> M[🗺️ Level map]
+    M --> P[🎮 Play]
+    M <--> S[🧱 Brick Shop]
+    P --> R[🏁 Results]
+    R --> M
+    R -->|beat the Storm King| E([🎬 Ending])
+```
+
 ### 💡 Tips
 
 - Stomp enemies or hit them with bricks. Each one you beat is worth bricks.
@@ -80,6 +108,9 @@ Progress is saved in your browser, so you can close the tab and continue later.
 ## 🦸 Heroes
 
 Six heroes are ready from the start. Collect stars to unlock the rest.
+
+> [!TIP]
+> Stuck on a star? Swap heroes. **Street Star** jumps highest, **Tiny Climber** is fastest on bars, and **Super Kid** can glide across gaps.
 
 | Hero | Superpower | Unlock |
 | --- | --- | --- |
@@ -158,7 +189,8 @@ No game framework and no image or audio files: everything is written from scratc
 - **Audio.** Chiptune music and sound effects are synthesized with the Web Audio API.
 - **Saving.** Progress, bricks, stars and upgrades are kept in `localStorage`.
 
-### Project layout
+<details>
+<summary><b>📁 Project layout</b></summary>
 
 ```text
 app/                    Next.js App Router: layout, page, global styles, favicon
@@ -182,6 +214,8 @@ scripts/
   sim.ts                Headless test suite
 ```
 
+</details>
+
 ---
 
 ## 🧪 Development
@@ -199,6 +233,26 @@ scripts/
 1. **Fuzzes** every level with every hero using random inputs, to catch crashes.
 2. **Fights the boss** with a scripted player, to prove the Storm King can be beaten.
 3. **Searches for a route** to the flag and to every star with a pathfinding bot, so no level is ever impossible.
+
+> [!IMPORTANT]
+> Run `npm run typecheck && npm test` before opening a pull request.
+
+---
+
+## 👥 Team
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/ChingHoir"><img src="https://github.com/ChingHoir.png" width="80" alt="ChingHoir"><br><b>ChingHoir</b></a><br>
+      <sub>Game design · Engine</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/DavinVatanak"><img src="https://github.com/DavinVatanak.png" width="80" alt="DavinVatanak"><br><b>DavinVatanak</b></a><br>
+      <sub>Co-author</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
